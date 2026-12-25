@@ -1,0 +1,74 @@
+{% extends "admin/base.html" %}
+
+{% block title %}我的博客后台{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    /* 顶部导航栏：黄色 */
+    #header {
+        background: #FFD700 !important;
+        color: #000 !important;
+    }
+    #branding h1, #branding h1 a:link, #branding h1 a:visited {
+        color: #000 !important;
+        font-weight: bold;
+    }
+    
+    /* 顶部右侧的用户账号链接颜色 */
+    #user-tools a:link, #user-tools a:visited {
+        color: #333 !important;
+    }
+
+    /* 页面大片底色：白色/极浅灰 */
+    body {
+        background: #f8f9fa !important;
+    }
+    #container {
+        background: transparent !important;
+    }
+
+    /* 侧边栏：浅黄色 */
+    #changelist-filter, .module h2, .module caption, .inline-group h2 {
+        background: #FFFACD !important;
+        color: #000 !important;
+    }
+    
+    /* 列表表头：浅黄色 */
+    thead th {
+        background: #FFFACD !important;
+        color: #000 !important;
+    }
+
+    /* 绿色方框、黑色文字 */
+    .module {
+        background: #ffffff !important;
+        border: 2px solid #28a745 !important; /* 绿色边框 */
+        border-radius: 6px;
+        overflow: hidden;
+    }
+    
+    /* 操作栏（动作、运行等） */
+    .actions {
+        background: #e8f5e9 !important;
+        border: 1px solid #28a745 !important;
+    }
+
+    /* 绿色的“增加”按钮 */
+    .addlink {
+        background: #28a745 !important;
+        color: #fff !important;
+        padding: 5px 10px;
+        border-radius: 4px;
+    }
+    
+    /* 表格内容区白底黑字 */
+    #result_list {
+        background: #fff !important;
+        color: #000 !important;
+    }
+    #result_list tbody tr {
+        background: #fff !important;
+    }
+</style>
+{% endblock %}

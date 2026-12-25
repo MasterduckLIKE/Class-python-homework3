@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>My Blog</title>
+    <style>
+        /* 全局基础设置 */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5; /* 浅灰背景色 */
+            color: #333;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        /* 限制内容最大宽度并居中 */
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+        h1 {
+            color: #1a1a1a;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        /* 帖子卡片样式 */
+        .post-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* 阴影增加立体感 */
+            transition: transform 0.2s;
+        }
+        .post-card:hover {
+            transform: translateY(-3px); /* 鼠标悬停微微上浮 */
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        .post-title {
+            margin: 0 0 10px 0;
+            color: #0066cc; /* 标题使用蓝色 */
+        }
+        .post-text {
+            line-height: 1.6;
+            color: #555;
+        }
+        /* 底部信息栏（作者、时间） */
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            font-size: 0.85em;
+            color: #888;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+        /* 按钮样式 */
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #0066cc;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background-color: #004c99;
+        }
+        .btn-edit {
+            background-color: #28a745;
+            padding: 5px 10px;
+            font-size: 0.9em;
+        }
+        .btn-edit:hover { background-color: #218838; }
+        .action-area { text-align: center; margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>All Posts</h1>
+
+        {% for post in posts %}
+            <div class="post-card">
+                <h3 class="post-title">{{ post.title }}</h3>
+                <div class="post-text">{{ post.text|linebreaks }}</div>
+
+                <div class="post-meta">
+                    <span>✍️ {{ post.author.username }} | {{ post.date_added|date:"Y-m-d H:i" }}</span>
+                    {% if user == post.author %}
+                        <a href="{% url 'blogs:edit_post' post.id %}" class="btn btn-edit">Edit</a>
+                    {% endif %}
+                </div>
+            </div>
+        {% empty %}
+            <div class="post-card" style="text-align: center; color: #888;">
+                还没有任何帖子，快来发一篇吧！
+            </div>
+        {% endfor %}
+
+        {% if user.is_authenticated %}
+            <div class="action-area">
+                <a href="{% url 'blogs:new_post' %}" class="btn">+ New Post</a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
